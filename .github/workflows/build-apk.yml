@@ -33,6 +33,9 @@ jobs:
       - name: Criar projeto Android
         run: npx cap add android
 
+      - name: Gerar ícone da corujinha
+        run: npx @capacitor/assets generate --android --icon icon.png --splash splash.png
+
       - name: Sincronizar com o Android
         run: npx cap sync android
 
