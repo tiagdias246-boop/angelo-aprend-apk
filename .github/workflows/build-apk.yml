@@ -27,14 +27,16 @@ jobs:
       - name: Preparar pastas
         run: |
           rm -rf android
-          mkdir -p www
+          mkdir -p www resources
           cp index.html www/index.html
+          cp icon.png resources/icon.png
+          cp splash.png resources/splash.png
 
       - name: Criar projeto Android
         run: npx cap add android
 
       - name: Gerar ícone da corujinha
-        run: npx @capacitor/assets generate --android --icon icon.png --splash splash.png
+        run: npx @capacitor/assets generate --android
 
       - name: Sincronizar com o Android
         run: npx cap sync android
